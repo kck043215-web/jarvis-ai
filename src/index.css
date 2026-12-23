@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #040812;
+  --color-navy-950: #060d1c;
+  --color-navy-900: #0a1428;
+  --color-navy-800: #10203d;
+  --color-navy-700: #18305a;
+  --color-arc-300: #7dd3fc;
+  --color-arc-400: #38bdf8;
+  --color-arc-500: #00b8ff;
+  --color-arc-600: #0284c7;
+  --color-ink-primary: #eef6ff;
+  --color-ink-secondary: #98b2d1;
+  --color-ink-muted: #6f89ab;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #040812;
+    color: #eef6ff;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 50% -10%, rgba(0, 184, 255, 0.14), transparent 46%),
+      radial-gradient(circle at 85% 90%, rgba(2, 132, 199, 0.08), transparent 42%);
+    background-attachment: fixed;
+  }
+}
+
+/* Subtle tactical grid backdrop */
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.arc-glow {
+  box-shadow: 0 0 24px rgba(0, 184, 255, 0.22);
+}
+
+.arc-glow-strong {
+  box-shadow: 0 0 36px rgba(0, 184, 255, 0.36);
+}
+
+/* Arc reactor compositor-only keyframes */
+@keyframes jarvis-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jarvis-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes jarvis-breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes jarvis-ripple {
+  0% {
+    transform: scale(0.76);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes jarvis-speak-pulse {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.core-spin-slow {
+  transform-origin: center;
+  animation: jarvis-spin-cw 22s linear infinite;
+}
+
+.core-spin-reverse {
+  transform-origin: center;
+  animation: jarvis-spin-ccw 14s linear infinite;
+}
+
+.core-spin-fast {
+  transform-origin: center;
+  animation: jarvis-spin-cw 5.5s linear infinite;
+}
+
+.core-spin-reverse-fast {
+  transform-origin: center;
+  animation: jarvis-spin-ccw 3.8s linear infinite;
+}
+
+.core-breathe {
+  transform-origin: center;
+  animation: jarvis-breathe 3.6s ease-in-out infinite;
+}
+
+.core-speak {
+  transform-origin: center;
+  animation: jarvis-speak-pulse 0.85s ease-in-out infinite;
+}
+
+.core-ripple {
+  transform-origin: center;
+  animation: jarvis-ripple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.core-motion-subtle .core-spin-slow {
+  animation-duration: 40s;
+}
+
+.core-motion-subtle .core-spin-reverse {
+  animation-duration: 28s;
+}
+
+.core-motion-subtle .core-breathe {
+  animation-duration: 5.5s;
+}
+
+.core-motion-reduced .core-spin-slow,
+.core-motion-reduced .core-spin-reverse,
+.core-motion-reduced .core-spin-fast,
+.core-motion-reduced .core-spin-reverse-fast,
+.core-motion-reduced .core-breathe,
+.core-motion-reduced .core-speak,
+.core-motion-reduced .core-ripple {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core-spin-slow,
+  .core-spin-reverse,
+  .core-spin-fast,
+  .core-spin-reverse-fast,
+  .core-breathe,
+  .core-speak,
+  .core-ripple {
+    animation: none;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.38);
+}
+
+/* Safe area bottom padding for Android gesture bars */
+.pb-safe {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
