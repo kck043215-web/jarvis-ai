@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS — Personal AI Assistant",
+  "description": "A futuristic Iron Man inspired mobile-first personal AI assistant interface communicating in Hindi and English with voice, image, and video studio placeholders.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
